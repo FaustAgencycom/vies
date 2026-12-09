@@ -185,10 +185,8 @@ class HeartBeat
         } catch (\RuntimeException $runtimeException) {
             return false;
         }
-        return (
-            (0 === strcmp('HTTP/1.1 200 OK', $data[0])) ||
-            (0 === strcmp('HTTP/1.1 307 Temporary Redirect', $data[0]))
-        );
+        // Match the status code only: the server may answer an HTTP/1.0 request with "HTTP/1.0 200 OK"
+        return 1 === preg_match('#^HTTP/\d(?:\.\d)?\s+(200|307)\b#', $data[0] ?? '');
     }
 
     /**
